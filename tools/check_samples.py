@@ -34,6 +34,11 @@ Tool = Any                                                                      
 Decision = Literal["allow", "ask", "deny"]                                       # chapter 15
 Taint = Any                                                                      # chapter 16 (a dataclass there)
 Case = Any                                                                       # chapter 8 (a dataclass there)
+Variant = Any                                                                    # chapter 19
+Sandbox = Any                                                                    # chapter 15
+DockerSandbox = Any                                                              # chapter 15
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]: raise NotImplementedError  # chapter 8
+def compare(before: dict[Any, bool], after: dict[Any, bool]) -> str: raise NotImplementedError  # chapter 8
 import re as _re
 SECRET = _re.compile(r"sk-[A-Za-z0-9_-]{16,}")                                    # chapter 12
 TOOLS: dict[str, Any] = {}                                                       # chapter 9

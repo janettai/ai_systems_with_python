@@ -220,7 +220,7 @@ def render_report(facts: RunFacts, explanation: str) -> str:
     return "\n".join(lines)
 ```
 
-The person sees what actually happened first: whether the tests passed (as measured by the harness), which files changed, what was approved, where untrusted content came from. Then the model's explanation, labelled as its account. If the explanation says "I changed one function" and the facts say three files changed, the mismatch is visible at a glance.
+(`facts_from_run` parses the `+++ b/` headers of the diff from chapter 13's `changes_since`, which passes explicit `a/` and `b/` prefixes to `git diff`, so the parsing doesn't depend on local git settings such as `diff.mnemonicPrefix`.) The person sees what actually happened first: whether the tests passed (as measured by the harness), which files changed, what was approved, where untrusted content came from. Then the model's explanation, labelled as its account. If the explanation says "I changed one function" and the facts say three files changed, the mismatch is visible at a glance.
 
 ### Review, then apply
 

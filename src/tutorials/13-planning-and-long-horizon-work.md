@@ -147,7 +147,8 @@ def checkpoint(repo: Path, run_id: str) -> str:
 
 def changes_since(repo: Path, commit: str) -> str:
     git(repo, "add", "-A")
-    diff = git(repo, "diff", "--cached", commit)
+    # Explicit prefixes: local settings such as diff.mnemonicPrefix change the defaults.
+    diff = git(repo, "diff", "--cached", "--no-color", "--src-prefix=a/", "--dst-prefix=b/", commit)
     git(repo, "reset", "-q")
     return diff
 
