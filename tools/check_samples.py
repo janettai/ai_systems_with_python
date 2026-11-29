@@ -32,6 +32,7 @@ class ToolError(Exception): ...                                                 
 def safe_path(repo: Path, relative: str) -> Path: raise NotImplementedError     # chapter 9
 Tool = Any                                                                       # chapter 9 (a dataclass there)
 Decision = Literal["allow", "ask", "deny"]                                       # chapter 15
+Taint = Any                                                                      # chapter 16 (a dataclass there)
 import re as _re
 SECRET = _re.compile(r"sk-[A-Za-z0-9_-]{16,}")                                    # chapter 12
 TOOLS: dict[str, Any] = {}                                                       # chapter 9
