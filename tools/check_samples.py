@@ -24,7 +24,12 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Literal
 import anthropic
-from anthropic.types import Message, MessageParam
+from anthropic.types import Message, MessageParam, ToolParam, ToolUseBlock, ToolResultBlockParam
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from pydantic import BaseModel, Field
+class ToolError(Exception): ...                                                  # chapter 9
+def safe_path(repo: Path, relative: str) -> Path: raise NotImplementedError     # chapter 9
 client = anthropic.Anthropic()
 MODEL = "claude-opus-5-5"
 SYSTEM = ""
