@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any, Literal
 import anthropic
 from anthropic.types import Message, MessageParam, ToolParam, ToolUseBlock, ToolResultBlockParam
-from collections.abc import Callable
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
 from dataclasses import dataclass, field
 from pydantic import BaseModel, Field
 class ToolError(Exception): ...                                                  # chapter 9
