@@ -1,6 +1,6 @@
 # Book Plan: Designing AI Systems from First Principles in Python
 
-Status: **outline locked; Parts I–II, chapters 9–13 and appendix A drafted (2026-11-29).** Writing mode: prose + inline code, no model calls (see §6 Numbers). Samples are type-checked offline with `tools/check_samples.py` (mypy --strict against `anthropic` 2.x). Next step: chapter 2.
+Status: **outline locked; Parts I–III (chapters 1–14) and appendix A drafted (2026-11-29).** Writing mode: prose + inline code, no model calls (see §6 Numbers). Samples are type-checked offline with `tools/check_samples.py` (mypy --strict against `anthropic` 2.x). Next step: chapter 2.
 
 ## 1. Positioning
 
