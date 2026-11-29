@@ -204,6 +204,7 @@ That's a deliberate trade, and it's only safe because of the layers underneath. 
 
 Every tool call now goes through a policy before it runs:
 
+<!-- check: drop Decision -->
 ```python
 import fnmatch
 

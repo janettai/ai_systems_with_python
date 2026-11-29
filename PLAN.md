@@ -1,6 +1,6 @@
 # Book Plan: Designing AI Systems from First Principles in Python
 
-Status: **outline locked; all 22 chapters and appendices A–C drafted (2026-11-29).** Writing mode: prose + inline code, no model calls (see §6 Numbers). Samples are type-checked offline with `tools/check_samples.py` (mypy --strict against `anthropic` 2.x). Next step: chapter 2.
+Status: **outline locked; first full draft complete: 22 chapters + appendices A–D (2026-11-29).** Writing mode: prose + inline code, no model calls (see §6 Numbers). Samples are type-checked offline with `tools/check_samples.py` (mypy --strict against `anthropic` 2.x). Next step: chapter 2.
 
 ## 1. Positioning
 
@@ -184,7 +184,14 @@ Deferred until the user sets up API access (§8 step 4).
 
 ## 9a. Forward commitments made in drafted text
 
-- Appendix A promises: chapter 16 uses t-strings (PEP 750) to keep untrusted text separate from instructions; chapter 15 uses `asyncio.to_thread`/subprocess and an async context manager to remove sandboxes; chapter 18 uses an async generator for server-sent events; chapter 12 memory stores and chapter 15 sandboxes are `Protocol`s.
+All checked at the end of the first draft (2026-11-29): t-strings in chapter 16, `asyncio.to_thread` and an async context manager for sandboxes in chapter 15, an async generator for server-sent events in chapter 18, and `Protocol`s for sandboxes (15) and approvers (17).
+
+## 9b. What was verified locally while drafting (no model calls)
+
+- Every Python sample (189 blocks) type-checks with mypy --strict against anthropic 2.14, pydantic, fastapi, mcp 2.3 and opentelemetry-sdk (`tools/check_samples.py`).
+- Measured on the author's machine and quoted in the text: GIL vs free-threaded timings and lost updates (appendix A); BM25 over the Python 3.14 stdlib, recall@k (ch. 7); retry-storm simulation (ch. 5); eval statistics (ch. 8); container sandbox probes in colima (ch. 15); span-context propagation (ch. 20); the serving layer end to end with a stand-in agent (ch. 18); the MCP handshakes, legacy and 2026-07-28, against a hand-written server (appendix B).
+- Behavior tests that found real bugs, fixed in the text: memory root resolution on macOS (ch. 12), `git clean` deleting user files (ch. 13), diff parsing under `diff.mnemonicPrefix` (ch. 13, 17, 21), SDK error messages hidden unless `ToolError` (appendix B).
+- Not verified (needs API access): every model output, latency, cost from a real call, and eval score. These are written as "what to look for".
 
 ## 10. Open questions
 

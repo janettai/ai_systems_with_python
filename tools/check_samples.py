@@ -9,7 +9,8 @@ same chapter, for samples that build on an earlier one. The same directives can 
 invisibly as an HTML comment on the line before the fence: <!-- check: with 3 -->.
 `stub NAME[:TYPE] ...` (after `with`, or alone as `check: stub NAME`) declares loosely typed
 functions a sample calls but doesn't define, returning TYPE (default Any).
-`standalone` checks a complete program without the shared preamble.
+`standalone` checks a complete program without the shared preamble; `drop NAME` removes
+one preamble definition for a block that defines NAME itself.
 """
 
 import re
@@ -95,8 +96,12 @@ def main() -> int:
                         name, _, typ = spec.partition(":")
                         pre += f"\ndef {name}(*a: Any, **k: Any) -> {typ or 'Any'}: raise NotImplementedError"
                 src = Path(tmp) / f"s{i}.py"
-                standalone = b.startswith("# check:") and "standalone" in b.splitlines()[0]
-                src.write_text(("" if standalone else PREAMBLE) + pre + "\n" + b)
+                first = b.splitlines()[0] if b.startswith("# check:") else ""
+                standalone = "standalone" in first
+                preamble = PREAMBLE
+                for name in re.findall(r"drop (\w+)", first):          # the block defines it itself
+                    preamble = "\n".join(l for l in preamble.splitlines() if not l.startswith(f"{name} ="))
+                src.write_text(("" if standalone else preamble) + pre + "\n" + b)
                 r = subprocess.run([python, "-m", "mypy", "--strict", "--no-error-summary",
                                     "--disable-error-code=no-redef", str(src)],
                                    capture_output=True, text=True)

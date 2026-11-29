@@ -139,7 +139,7 @@ class Tool(Protocol):
 
 - **`@dataclass`** is for your own objects. `frozen=True` makes instances immutable, which makes them safe to share between threads and tasks.
 - **`TypedDict`** describes a `dict` with known keys. It's what the Anthropic SDK uses for request parameters (`MessageParam` is a `TypedDict`), so you can build requests as plain dicts and still have them checked.
-- **`Protocol`** is structural typing: a class satisfies `Tool` if it has a `name` and a matching `run` method, whether or not it mentions `Tool`. Chapter 10's tools, chapter 12's memory stores and chapter 15's sandboxes are all protocols, so tests can substitute fakes without inheritance.
+- **`Protocol`** is structural typing: a class satisfies `Tool` if it has a `name` and a matching `run` method, whether or not it mentions `Tool`. Chapter 15's sandboxes and chapter 17's approvers are protocols, so tests can substitute fakes without inheritance.
 
 ### Generics
 
@@ -193,7 +193,7 @@ schema = EditArgs.model_json_schema()          # a JSON Schema for the same shap
 
 That last line is why Pydantic appears throughout the book: one class gives you a JSON Schema to send to the model (as a tool's `input_schema` or a structured output format, chapters 4 and 10), static types for your code, and run-time validation of what comes back. Chapter 4 is about the gap between "valid" and "correct".
 
-**Used in:** chapter 1 (narrowing content blocks), 4 (Pydantic and schemas), 10 (`Protocol` tools, argument models), and everywhere samples are typed.
+**Used in:** chapter 1 (narrowing content blocks), 4 (Pydantic and schemas), 9–10 (tool argument models), 15 and 17 (`Protocol` sandboxes and approvers), and everywhere samples are typed.
 
 ## Concurrency: why it matters here
 
