@@ -5,7 +5,8 @@
 Each ```python block is checked with mypy --strict, after a shared preamble of the
 imports and names chapters assume (client, MODEL, Message, ...). A block that starts
 with `# check: skip` is skipped; `# check: with N` prepends block N (1-based) of the
-same chapter, for samples that build on an earlier one.
+same chapter, for samples that build on an earlier one. The same directives can be given
+invisibly as an HTML comment on the line before the fence: <!-- check: with 3 -->.
 """
 
 import re
@@ -29,7 +30,11 @@ prompt = ""
 
 
 def blocks(md: str) -> list[str]:
-    return re.findall(r"```python\n(.*?)```", md, re.S)
+    out = []
+    for m in re.finditer(r"(?:<!-- (check: [^>]*?) -->\n)?```python\n(.*?)```", md, re.S):
+        directive, body = m.group(1), m.group(2)
+        out.append(f"# {directive}\n{body}" if directive else body)
+    return out
 
 
 def main() -> int:

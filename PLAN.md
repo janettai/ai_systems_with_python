@@ -1,6 +1,6 @@
 # Book Plan: Designing AI Systems from First Principles in Python
 
-Status: **outline locked; chapter 1 drafted (2026-11-29).** Writing mode: prose + inline code, no model calls (see §6 Numbers). Samples are type-checked offline with `tools/check_samples.py` (mypy --strict against `anthropic` 2.x). Next step: chapter 2.
+Status: **outline locked; chapter 1 and appendix A drafted (2026-11-29).** Writing mode: prose + inline code, no model calls (see §6 Numbers). Samples are type-checked offline with `tools/check_samples.py` (mypy --strict against `anthropic` 2.x). Next step: chapter 2.
 
 ## 1. Positioning
 
@@ -181,6 +181,10 @@ ai_systems_with_python/
 ## 9. Prototype status and findings
 
 Deferred until the user sets up API access (§8 step 4).
+
+## 9a. Forward commitments made in drafted text
+
+- Appendix A promises: chapter 16 uses t-strings (PEP 750) to keep untrusted text separate from instructions; chapter 15 uses `asyncio.to_thread`/subprocess and an async context manager to remove sandboxes; chapter 18 uses an async generator for server-sent events; chapter 12 memory stores and chapter 15 sandboxes are `Protocol`s.
 
 ## 10. Open questions
 
