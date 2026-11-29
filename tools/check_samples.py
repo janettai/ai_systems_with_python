@@ -31,6 +31,9 @@ from pydantic import BaseModel, Field
 class ToolError(Exception): ...                                                  # chapter 9
 def safe_path(repo: Path, relative: str) -> Path: raise NotImplementedError     # chapter 9
 Tool = Any                                                                       # chapter 9 (a dataclass there)
+Decision = Literal["allow", "ask", "deny"]                                       # chapter 15
+import re as _re
+SECRET = _re.compile(r"sk-[A-Za-z0-9_-]{16,}")                                    # chapter 12
 TOOLS: dict[str, Any] = {}                                                       # chapter 9
 SEARCH_CODE: ToolParam = {"name": "search_code", "input_schema": {"type": "object"}}  # chapter 10
 def load_prompt(name: str) -> Any: raise NotImplementedError                     # chapter 3
