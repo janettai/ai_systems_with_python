@@ -1,0 +1,584 @@
+{
+ "title": "Dot plot of BM25 rank for twelve questions on a log scale from 1 to 300. Six are in the top 5 (shown to the model); two more are within 20; the rest rank 21, 32, 165 and 254, all questions phrased in different words from the code.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "t",
+   "x": 20,
+   "y": 0,
+   "text": "Where BM25 ranked the right chunk (12 questions, Python stdlib)",
+   "fontSize": 22
+  },
+  {
+   "type": "line",
+   "id": "g1",
+   "x": 240.0,
+   "y": 45,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     418
+    ]
+   ],
+   "strokeColor": "#dee2e6",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "gl1",
+   "x": 234.0,
+   "y": 468,
+   "text": "1",
+   "fontSize": 12,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "line",
+   "id": "g5",
+   "x": 386.7285469220453,
+   "y": 45,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     418
+    ]
+   ],
+   "strokeColor": "#dee2e6",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "gl5",
+   "x": 380.7285469220453,
+   "y": 468,
+   "text": "5",
+   "fontSize": 12,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "line",
+   "id": "g10",
+   "x": 449.92109248154213,
+   "y": 45,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     418
+    ]
+   ],
+   "strokeColor": "#dee2e6",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "gl10",
+   "x": 443.92109248154213,
+   "y": 468,
+   "text": "10",
+   "fontSize": 12,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "line",
+   "id": "g20",
+   "x": 513.1136380410389,
+   "y": 45,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     418
+    ]
+   ],
+   "strokeColor": "#dee2e6",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "gl20",
+   "x": 507.11363804103894,
+   "y": 468,
+   "text": "20",
+   "fontSize": 12,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "line",
+   "id": "g100",
+   "x": 659.8421849630843,
+   "y": 45,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     418
+    ]
+   ],
+   "strokeColor": "#dee2e6",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "gl100",
+   "x": 653.8421849630843,
+   "y": 468,
+   "text": "100",
+   "fontSize": 12,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "line",
+   "id": "g300",
+   "x": 760.0,
+   "y": 45,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     418
+    ]
+   ],
+   "strokeColor": "#dee2e6",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "gl300",
+   "x": 754.0,
+   "y": 468,
+   "text": "300",
+   "fontSize": 12,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "rectangle",
+   "id": "top5",
+   "x": 240.0,
+   "y": 45,
+   "width": 146.72854692204533,
+   "height": 418,
+   "backgroundColor": "#b2f2bb",
+   "opacity": 30
+  },
+  {
+   "type": "text",
+   "id": "t5",
+   "x": 244.0,
+   "y": 30,
+   "text": "shown to the model (top 5)",
+   "fontSize": 12,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "q0",
+   "x": 20,
+   "y": 55,
+   "text": "remove expired cookies",
+   "fontSize": 13
+  },
+  {
+   "type": "rectangle",
+   "id": "d0",
+   "x": 233.0,
+   "y": 55,
+   "width": 14,
+   "height": 14,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "r0",
+   "x": 252.0,
+   "y": 55,
+   "text": "1",
+   "fontSize": 12,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "q1",
+   "x": 20,
+   "y": 89,
+   "text": "run a shell command",
+   "fontSize": 13
+  },
+  {
+   "type": "rectangle",
+   "id": "d1",
+   "x": 233.0,
+   "y": 89,
+   "width": 14,
+   "height": 14,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "r1",
+   "x": 252.0,
+   "y": 89,
+   "text": "1",
+   "fontSize": 12,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "q2",
+   "x": 20,
+   "y": 123,
+   "text": "split a URL",
+   "fontSize": 13
+  },
+  {
+   "type": "rectangle",
+   "id": "d2",
+   "x": 296.1925455594968,
+   "y": 123,
+   "width": 14,
+   "height": 14,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "r2",
+   "x": 315.1925455594968,
+   "y": 123,
+   "text": "2",
+   "fontSize": 12,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "q3",
+   "x": 20,
+   "y": 157,
+   "text": "temporary directory",
+   "fontSize": 13
+  },
+  {
+   "type": "rectangle",
+   "id": "d3",
+   "x": 296.1925455594968,
+   "y": 157,
+   "width": 14,
+   "height": 14,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "r3",
+   "x": 315.1925455594968,
+   "y": 157,
+   "text": "2",
+   "fontSize": 12,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "q4",
+   "x": 20,
+   "y": 191,
+   "text": "parse HTTP headers",
+   "fontSize": 13
+  },
+  {
+   "type": "rectangle",
+   "id": "d4",
+   "x": 333.1578150369157,
+   "y": 191,
+   "width": 14,
+   "height": 14,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "r4",
+   "x": 352.1578150369157,
+   "y": 191,
+   "text": "3",
+   "fontSize": 12,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "q5",
+   "x": 20,
+   "y": 225,
+   "text": "decode JSON",
+   "fontSize": 13
+  },
+  {
+   "type": "rectangle",
+   "id": "d5",
+   "x": 333.1578150369157,
+   "y": 225,
+   "width": 14,
+   "height": 14,
+   "backgroundColor": "#b2f2bb",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "r5",
+   "x": 352.1578150369157,
+   "y": 225,
+   "text": "3",
+   "fontSize": 12,
+   "strokeColor": "#15803d"
+  },
+  {
+   "type": "text",
+   "id": "q6",
+   "x": 20,
+   "y": 259,
+   "text": "copy a directory tree",
+   "fontSize": 13
+  },
+  {
+   "type": "rectangle",
+   "id": "d6",
+   "x": 396.35036059641254,
+   "y": 259,
+   "width": 14,
+   "height": 14,
+   "backgroundColor": "#ffec99",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "r6",
+   "x": 415.35036059641254,
+   "y": 259,
+   "text": "6",
+   "fontSize": 12,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "text",
+   "id": "q7",
+   "x": 20,
+   "y": 293,
+   "text": "SHA-256 of a file",
+   "fontSize": 13
+  },
+  {
+   "type": "rectangle",
+   "id": "d7",
+   "x": 459.54290615590935,
+   "y": 293,
+   "width": 14,
+   "height": 14,
+   "backgroundColor": "#ffec99",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "r7",
+   "x": 478.54290615590935,
+   "y": 293,
+   "text": "12",
+   "fontSize": 12,
+   "strokeColor": "#343a40"
+  },
+  {
+   "type": "text",
+   "id": "q8",
+   "x": 20,
+   "y": 327,
+   "text": "CSV into dictionaries",
+   "fontSize": 13
+  },
+  {
+   "type": "rectangle",
+   "id": "d8",
+   "x": 510.56171885071853,
+   "y": 327,
+   "width": 14,
+   "height": 14,
+   "backgroundColor": "#ffc9c9",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "r8",
+   "x": 529.5617188507185,
+   "y": 327,
+   "text": "21",
+   "fontSize": 12,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "q9",
+   "x": 20,
+   "y": 361,
+   "text": "files matching a wildcard",
+   "fontSize": 13
+  },
+  {
+   "type": "rectangle",
+   "id": "d9",
+   "x": 548.9627277974841,
+   "y": 361,
+   "width": 14,
+   "height": 14,
+   "backgroundColor": "#ffc9c9",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "r9",
+   "x": 567.9627277974841,
+   "y": 361,
+   "text": "32",
+   "fontSize": 12,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "q10",
+   "x": 20,
+   "y": 395,
+   "text": "turn a date into a string",
+   "fontSize": 13
+  },
+  {
+   "type": "rectangle",
+   "id": "d10",
+   "x": 698.4966521296623,
+   "y": 395,
+   "width": 14,
+   "height": 14,
+   "backgroundColor": "#ffc9c9",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "r10",
+   "x": 717.4966521296623,
+   "y": 395,
+   "text": "165",
+   "fontSize": 12,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "q11",
+   "x": 20,
+   "y": 429,
+   "text": "stop waiting after N seconds",
+   "fontSize": 13
+  },
+  {
+   "type": "rectangle",
+   "id": "d11",
+   "x": 737.8253210293047,
+   "y": 429,
+   "width": 14,
+   "height": 14,
+   "backgroundColor": "#ffc9c9",
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "r11",
+   "x": 756.8253210293047,
+   "y": 429,
+   "text": "254",
+   "fontSize": 12,
+   "strokeColor": "#b91c1c"
+  },
+  {
+   "type": "text",
+   "id": "ax",
+   "x": 420,
+   "y": 488,
+   "text": "rank (log scale)",
+   "fontSize": 13,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "sum",
+   "x": 20,
+   "y": 518,
+   "text": "recall@5 = 6/12, recall@20 = 8/12. The misses use different words from the code.",
+   "fontSize": 14,
+   "strokeColor": "#343a40"
+  }
+ ]
+}
