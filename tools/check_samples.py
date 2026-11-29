@@ -33,6 +33,20 @@ def safe_path(repo: Path, relative: str) -> Path: raise NotImplementedError     
 TOOLS: dict[str, Any] = {}                                                       # chapter 9
 SEARCH_CODE: ToolParam = {"name": "search_code", "input_schema": {"type": "object"}}  # chapter 10
 def load_prompt(name: str) -> Any: raise NotImplementedError                     # chapter 3
+@dataclass(frozen=True)
+class Price:                                                                      # chapter 2
+    input: float
+    output: float
+    cache_read: float
+    cache_write: float
+PRICES: dict[str, Price] = {}                                                     # chapter 2
+def cost(model: str, usage: Any) -> float: raise NotImplementedError              # chapter 2
+@dataclass
+class Outcome:                                                                    # chapter 9
+    status: Literal["done", "turn_limit", "time_limit", "budget", "refused", "truncated"]
+    answer: str
+    turns: int
+    cost_usd: float
 client = anthropic.Anthropic()
 MODEL = "claude-opus-5-5"
 SYSTEM = ""
