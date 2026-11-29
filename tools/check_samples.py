@@ -9,6 +9,7 @@ same chapter, for samples that build on an earlier one. The same directives can 
 invisibly as an HTML comment on the line before the fence: <!-- check: with 3 -->.
 `stub NAME[:TYPE] ...` (after `with`, or alone as `check: stub NAME`) declares loosely typed
 functions a sample calls but doesn't define, returning TYPE (default Any).
+`standalone` checks a complete program without the shared preamble.
 """
 
 import re
@@ -94,7 +95,8 @@ def main() -> int:
                         name, _, typ = spec.partition(":")
                         pre += f"\ndef {name}(*a: Any, **k: Any) -> {typ or 'Any'}: raise NotImplementedError"
                 src = Path(tmp) / f"s{i}.py"
-                src.write_text(PREAMBLE + pre + "\n" + b)
+                standalone = b.startswith("# check:") and "standalone" in b.splitlines()[0]
+                src.write_text(("" if standalone else PREAMBLE) + pre + "\n" + b)
                 r = subprocess.run([python, "-m", "mypy", "--strict", "--no-error-summary",
                                     "--disable-error-code=no-redef", str(src)],
                                    capture_output=True, text=True)
