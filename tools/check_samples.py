@@ -30,6 +30,9 @@ from dataclasses import dataclass, field
 from pydantic import BaseModel, Field
 class ToolError(Exception): ...                                                  # chapter 9
 def safe_path(repo: Path, relative: str) -> Path: raise NotImplementedError     # chapter 9
+TOOLS: dict[str, Any] = {}                                                       # chapter 9
+SEARCH_CODE: ToolParam = {"name": "search_code", "input_schema": {"type": "object"}}  # chapter 10
+def load_prompt(name: str) -> Any: raise NotImplementedError                     # chapter 3
 client = anthropic.Anthropic()
 MODEL = "claude-opus-5-5"
 SYSTEM = ""
