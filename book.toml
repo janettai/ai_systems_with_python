@@ -1,0 +1,15 @@
+[book]
+title = "Designing AI Systems from First Principles in Python"
+authors = ["Course authors"]
+description = "A systems-first course on building with language models: from a single model call to a sandboxed, evaluated, observable coding agent"
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "rust"
+preferred-dark-theme = "ayu"
+no-section-label = true

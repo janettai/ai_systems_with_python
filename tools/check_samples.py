@@ -1,0 +1,62 @@
+"""Type-check a chapter's Python samples offline (no API calls).
+
+    python3 tools/check_samples.py PYTHON src/tutorials/01-*.md
+
+Each ```python block is checked with mypy --strict, after a shared preamble of the
+imports and names chapters assume (client, MODEL, Message, ...). A block that starts
+with `# check: skip` is skipped; `# check: with N` prepends block N (1-based) of the
+same chapter, for samples that build on an earlier one.
+"""
+
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+PREAMBLE = '''\
+from __future__ import annotations
+import json, sys, time, asyncio
+from pathlib import Path
+from typing import Any
+import anthropic
+from anthropic.types import Message, MessageParam
+client = anthropic.Anthropic()
+MODEL = "claude-opus-5-5"
+SYSTEM = ""
+prompt = ""
+'''
+
+
+def blocks(md: str) -> list[str]:
+    return re.findall(r"```python\n(.*?)```", md, re.S)
+
+
+def main() -> int:
+    python, files = sys.argv[1], sys.argv[2:]
+    failed = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for f in files:
+            bs = blocks(Path(f).read_text())
+            for i, b in enumerate(bs, 1):
+                if b.startswith("# check: skip"):
+                    continue
+                pre = ""
+                m = re.match(r"# check: with ([\d ,]+)", b)
+                if m:
+                    pre = "\n".join(bs[int(n) - 1] for n in re.findall(r"\d+", m[1]))
+                src = Path(tmp) / f"s{i}.py"
+                src.write_text(PREAMBLE + pre + "\n" + b)
+                r = subprocess.run([python, "-m", "mypy", "--strict", "--no-error-summary",
+                                    "--disable-error-code=no-redef", str(src)],
+                                   capture_output=True, text=True)
+                status = "ok" if r.returncode == 0 else "FAIL"
+                print(f"{Path(f).name} block {i}: {status}")
+                if r.returncode:
+                    failed += 1
+                    print(r.stdout.replace(str(src), f"block{i}"))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
