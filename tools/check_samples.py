@@ -7,6 +7,8 @@ imports and names chapters assume (client, MODEL, Message, ...). A block that st
 with `# check: skip` is skipped; `# check: with N` prepends block N (1-based) of the
 same chapter, for samples that build on an earlier one. The same directives can be given
 invisibly as an HTML comment on the line before the fence: <!-- check: with 3 -->.
+`stub NAME[:TYPE] ...` (after `with`, or alone as `check: stub NAME`) declares loosely typed
+functions a sample calls but doesn't define, returning TYPE (default Any).
 """
 
 import re
@@ -17,15 +19,18 @@ from pathlib import Path
 
 PREAMBLE = '''\
 from __future__ import annotations
-import json, sys, time, asyncio
+import json, sys, time, asyncio, subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 import anthropic
 from anthropic.types import Message, MessageParam
 client = anthropic.Anthropic()
 MODEL = "claude-opus-5-5"
 SYSTEM = ""
 prompt = ""
+def call(request: dict[str, Any]) -> Message: raise NotImplementedError   # chapter 5
+def text_of(response: Message) -> str: raise NotImplementedError          # chapter 6
 '''
 
 
@@ -50,6 +55,11 @@ def main() -> int:
                 m = re.match(r"# check: with ([\d ,]+)", b)
                 if m:
                     pre = "\n".join(bs[int(n) - 1] for n in re.findall(r"\d+", m[1]))
+                s = re.search(r"stub ([\w :\[\],|]+)", b.splitlines()[0]) if b.startswith("# check:") else None
+                if s:
+                    for spec in s[1].split():
+                        name, _, typ = spec.partition(":")
+                        pre += f"\ndef {name}(*a: Any, **k: Any) -> {typ or 'Any'}: raise NotImplementedError"
                 src = Path(tmp) / f"s{i}.py"
                 src.write_text(PREAMBLE + pre + "\n" + b)
                 r = subprocess.run([python, "-m", "mypy", "--strict", "--no-error-summary",
