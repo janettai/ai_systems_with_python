@@ -1,0 +1,381 @@
+{
+ "title": "Left: a diamond. Service inherits from Logging and Metrics, which both inherit from Base, which inherits from object. Right: Service's method resolution order as a single line, Service, Logging, Metrics, Base, object, with super() calls following it, so Logging's super() leads to Metrics rather than Base, and Base runs once, last.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "t",
+   "x": 20,
+   "y": 0,
+   "text": "Diamond inheritance and the MRO",
+   "fontSize": 24
+  },
+  {
+   "type": "text",
+   "id": "h1",
+   "x": 20,
+   "y": 45,
+   "text": "class Service(Logging, Metrics)",
+   "fontSize": 14,
+   "mono": true
+  },
+  {
+   "type": "rectangle",
+   "id": "svc",
+   "x": 150,
+   "y": 80,
+   "width": 140,
+   "height": 44,
+   "backgroundColor": "#a5d8ff",
+   "label": {
+    "text": "Service",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "log",
+   "x": 40,
+   "y": 180,
+   "width": 140,
+   "height": 44,
+   "backgroundColor": "#ffec99",
+   "label": {
+    "text": "Logging",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "met",
+   "x": 260,
+   "y": 180,
+   "width": 140,
+   "height": 44,
+   "backgroundColor": "#ffec99",
+   "label": {
+    "text": "Metrics",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "base",
+   "x": 150,
+   "y": 280,
+   "width": 140,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "label": {
+    "text": "Base",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "obj",
+   "x": 150,
+   "y": 370,
+   "width": 140,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "label": {
+    "text": "object",
+    "fontSize": 14
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "i1",
+   "x": 190,
+   "y": 124,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -60,
+     56
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "i2",
+   "x": 250,
+   "y": 124,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     60,
+     56
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "i3",
+   "x": 130,
+   "y": 224,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     56
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "i4",
+   "x": 310,
+   "y": 224,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -50,
+     56
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "i5",
+   "x": 220,
+   "y": 324,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     46
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "text",
+   "id": "k",
+   "x": 20,
+   "y": 430,
+   "text": "black arrows: \"inherits from\"",
+   "fontSize": 12,
+   "strokeColor": "#757575"
+  },
+  {
+   "type": "text",
+   "id": "h2",
+   "x": 500,
+   "y": 45,
+   "text": "Service.__mro__  (super() follows this line)",
+   "fontSize": 14
+  },
+  {
+   "type": "rectangle",
+   "id": "m0",
+   "x": 560,
+   "y": 80,
+   "width": 160,
+   "height": 40,
+   "backgroundColor": "#a5d8ff",
+   "label": {
+    "text": "Service",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "ma0",
+   "x": 640,
+   "y": 120,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     30
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#e03131",
+   "label": {
+    "text": "super() #1",
+    "fontSize": 12,
+    "strokeColor": "#e03131"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "m1",
+   "x": 560,
+   "y": 150,
+   "width": 160,
+   "height": 40,
+   "backgroundColor": "#ffec99",
+   "label": {
+    "text": "Logging",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "ma1",
+   "x": 640,
+   "y": 190,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     30
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#e03131",
+   "label": {
+    "text": "super() #2",
+    "fontSize": 12,
+    "strokeColor": "#e03131"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "m2",
+   "x": 560,
+   "y": 220,
+   "width": 160,
+   "height": 40,
+   "backgroundColor": "#ffec99",
+   "label": {
+    "text": "Metrics",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "ma2",
+   "x": 640,
+   "y": 260,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     30
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#e03131",
+   "label": {
+    "text": "super() #3",
+    "fontSize": 12,
+    "strokeColor": "#e03131"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "m3",
+   "x": 560,
+   "y": 290,
+   "width": 160,
+   "height": 40,
+   "backgroundColor": "#b2f2bb",
+   "label": {
+    "text": "Base",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "ma3",
+   "x": 640,
+   "y": 330,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     30
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#e03131",
+   "label": {
+    "text": "super() #4",
+    "fontSize": 12,
+    "strokeColor": "#e03131"
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "m4",
+   "x": 560,
+   "y": 360,
+   "width": 160,
+   "height": 40,
+   "backgroundColor": "#e9ecef",
+   "label": {
+    "text": "object",
+    "fontSize": 15
+   }
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "x": 740,
+   "y": 165,
+   "text": "Logging's super() is Metrics,\nnot Base: \"next in the MRO\nof the object's type\"",
+   "fontSize": 13,
+   "strokeColor": "#e03131"
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "x": 740,
+   "y": 300,
+   "text": "Base runs once, after\neverything that depends on it",
+   "fontSize": 13
+  }
+ ]
+}

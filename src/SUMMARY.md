@@ -45,6 +45,7 @@
     - [A.1 The Data Model](appendices/a1-the-data-model.md)
     - [A.2 Functions in Depth](appendices/a2-functions-in-depth.md)
     - [A.3 Iterators and Generators](appendices/a3-iterators-and-generators.md)
+    - [A.4 Classes in Depth](appendices/a4-classes-in-depth.md)
 - [B. The Model Context Protocol](appendices/b-the-model-context-protocol.md)
 - [C. Hosted Agent Platforms](appendices/c-hosted-agent-platforms.md)
 - [D. Reading List](appendices/d-reading-list.md)
