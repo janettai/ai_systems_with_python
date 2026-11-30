@@ -42,6 +42,7 @@
 # Appendices
 
 - [A. Python for This Book](appendices/a-python-for-this-book.md)
+    - [A.1 The Data Model](appendices/a1-the-data-model.md)
 - [B. The Model Context Protocol](appendices/b-the-model-context-protocol.md)
 - [C. Hosted Agent Platforms](appendices/c-hosted-agent-platforms.md)
 - [D. Reading List](appendices/d-reading-list.md)

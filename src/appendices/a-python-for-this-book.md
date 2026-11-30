@@ -4,6 +4,8 @@ This book assumes you can read and write everyday Python. This appendix covers t
 
 Read the sections you need. Each one ends with the chapters that depend on it.
 
+This page covers what the book's code needs. The pages after it, [A.1](a1-the-data-model.md) to A.10, go further: from intermediate Python to what's expected of a professional Python engineer, covering the data model, functions and decorators, generators, classes, advanced typing, error handling, `asyncio` internals, parallelism, performance, and project tooling and testing. A.1 has the full list.
+
 ## Setup: Python 3.14 and `uv`
 
 The book uses Python 3.14 and [`uv`](https://docs.astral.sh/uv/) to manage the interpreter, the virtual environment and dependencies:
