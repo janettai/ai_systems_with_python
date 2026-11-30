@@ -1,6 +1,6 @@
 # Book Plan: Designing AI Systems from First Principles in Python
 
-Status: **outline locked; first full draft complete: 22 chapters + appendices A–D (2026-11-29).** Writing mode: prose + inline code, no model calls (see §6 Numbers). Samples are type-checked offline with `tools/check_samples.py` (mypy --strict against `anthropic` 2.x). Next step: when the user is ready, set up API access with a spending cap and run the experiments (§8 step 4); then a revision pass.
+Status: **outline locked; first full draft complete: 22 chapters + appendices A–D (2026-11-29); Appendix A expanded with A.1–A.10, intermediate to advanced Python (2026-11-30).** Writing mode: prose + inline code, no model calls (see §6 Numbers). Samples are type-checked offline with `tools/check_samples.py` (mypy --strict against `anthropic` 2.x). Next step: when the user is ready, set up API access with a spending cap and run the experiments (§8 step 4); then a revision pass.
 
 ## 1. Positioning
 
@@ -191,6 +191,7 @@ All checked at the end of the first draft (2026-11-29): t-strings in chapter 16,
 - Every Python sample (189 blocks) type-checks with mypy --strict against anthropic 2.14, pydantic, fastapi, mcp 2.3 and opentelemetry-sdk (`tools/check_samples.py`).
 - Measured on the author's machine and quoted in the text: GIL vs free-threaded timings and lost updates (appendix A); BM25 over the Python 3.14 stdlib, recall@k (ch. 7); retry-storm simulation (ch. 5); eval statistics (ch. 8); container sandbox probes in colima (ch. 15); span-context propagation (ch. 20); the serving layer end to end with a stand-in agent (ch. 18); the MCP handshakes, legacy and 2026-07-28, against a hand-written server (appendix B).
 - Behavior tests that found real bugs, fixed in the text: memory root resolution on macOS (ch. 12), `git clean` deleting user files (ch. 13), diff parsing under `diff.mnemonicPrefix` (ch. 13, 17, 21), SDK error messages hidden unless `ToolError` (appendix B).
+- Appendix A.1–A.10 (2026-11-30): every output quoted was produced by running the code on Python 3.14.7 (and 3.14t where stated): data-model behaviors, closures and decorators, generator memory (stdlib line scan, 37.5 MB vs 1.4 MB peak), `__slots__` memory, mypy messages for variance/NewType/Unpack/TypeIs, chaining/notes/groups tracebacks, ExitStack and `weakref.finalize` ordering, SIGTERM handling, a from-scratch event loop, async races, contextvars, `Queue.shutdown`, swallowed-cancellation timeout, threads vs processes vs subinterpreters vs free threading (A.8), profiling a naive BM25 scorer (32 s to 0.075 s), NumPy top-k (0.94 s vs 1.9 ms), tracemalloc, import time. A.10's project, tests, Ruff and mypy output come from a scratch `uv init --package` project (those blocks are `check: skip` here because they import pytest/hypothesis/tern; they passed mypy --strict there). Hypothesis found two real bugs in the truncation helper (limit smaller than the marker; `text[-0:]` returning the whole string) plus a wrong omitted-count.
 - Not verified (needs API access): every model output, latency, cost from a real call, and eval score. These are written as "what to look for".
 
 ## 10. Open questions

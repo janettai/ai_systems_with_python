@@ -51,6 +51,7 @@
     - [A.7 asyncio in Depth](appendices/a7-asyncio-in-depth.md)
     - [A.8 Parallelism](appendices/a8-parallelism.md)
     - [A.9 Performance](appendices/a9-performance.md)
+    - [A.10 Projects, Tooling and Testing](appendices/a10-projects-tooling-and-testing.md)
 - [B. The Model Context Protocol](appendices/b-the-model-context-protocol.md)
 - [C. Hosted Agent Platforms](appendices/c-hosted-agent-platforms.md)
 - [D. Reading List](appendices/d-reading-list.md)

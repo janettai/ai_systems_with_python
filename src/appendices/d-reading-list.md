@@ -62,4 +62,8 @@ The field moves quickly, and blog posts from model providers and practitioners a
 
 - ★ **Luciano Ramalho, *Fluent Python*** (2nd ed., O'Reilly, 2022). Concurrency, `asyncio`, type hints and the data model, in depth.
 - **Harry Percival and Bob Gregory, *Architecture Patterns with Python*** (O'Reilly, 2020; free online). Dependency inversion, ports and adapters, and testing with fakes: the style behind `tern`'s protocols and test doubles.
+- **Brett Slatkin, *Effective Python*** (3rd ed., Addison-Wesley). Short, specific items of professional practice, many of which A.1–A.6 compress.
+- **Micha Gorelick and Ian Ozsvald, *High Performance Python*** (2nd ed., O'Reilly, 2020). Profiling, data structures, NumPy, compiling and parallelism, in depth: the long version of A.8 and A.9.
+- **The *Python Packaging User Guide*** (packaging.python.org) and the **uv documentation** (docs.astral.sh/uv). Project layout, `pyproject.toml`, building and publishing (A.10).
+- **The Hypothesis documentation** (hypothesis.readthedocs.io), especially the articles on choosing properties. Property-based testing beyond A.10's example.
 - **The Python documentation** (docs.python.org), especially "Coroutines and Tasks" in the `asyncio` docs, the `typing` module, and the PEPs behind 3.14's features: PEP 649 (deferred annotations), PEP 750 (template strings) and PEP 779 (free-threaded Python).
