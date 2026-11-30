@@ -1,0 +1,236 @@
+{
+ "title": "The asyncio event loop. Three sources of work: a ready queue of callbacks, a heap of timers, and a selector watching sockets. Each iteration runs every ready callback, each one a task step that runs a coroutine until its next suspending await; then waits in the selector until a socket is ready or the next timer is due; then moves what became ready onto the ready queue, and repeats. While step one runs your code nothing else runs, so a blocking call stalls every task.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "t",
+   "x": 20,
+   "y": 0,
+   "text": "One iteration of the event loop",
+   "fontSize": 24
+  },
+  {
+   "type": "rectangle",
+   "id": "ready",
+   "x": 40,
+   "y": 70,
+   "width": 260,
+   "height": 120,
+   "backgroundColor": "#b2f2bb",
+   "label": {
+    "text": "ready queue\n\ncallbacks to run now:\ntask steps, future callbacks",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "timers",
+   "x": 40,
+   "y": 240,
+   "width": 260,
+   "height": 100,
+   "backgroundColor": "#ffec99",
+   "label": {
+    "text": "timer heap\n\nsleep(), call_later(),\ntimeouts, ordered by due time",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "sel",
+   "x": 40,
+   "y": 390,
+   "width": 260,
+   "height": 100,
+   "backgroundColor": "#a5d8ff",
+   "label": {
+    "text": "selector (kqueue / epoll)\n\nthousands of sockets & pipes",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "run",
+   "x": 420,
+   "y": 70,
+   "width": 300,
+   "height": 120,
+   "backgroundColor": "#d0bfff",
+   "label": {
+    "text": "1. run every ready callback\n\neach task step: coro.send()\nuntil its next await suspends",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "wait",
+   "x": 420,
+   "y": 280,
+   "width": 300,
+   "height": 110,
+   "backgroundColor": "#ffd8a8",
+   "label": {
+    "text": "2. wait in the selector\n\nuntil a socket is ready or\nthe next timer is due",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "move",
+   "x": 420,
+   "y": 440,
+   "width": 300,
+   "height": 70,
+   "backgroundColor": "#e9ecef",
+   "label": {
+    "text": "3. move what became ready\nonto the ready queue",
+    "fontSize": 13
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "x": 300,
+   "y": 130,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     120,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "x": 570,
+   "y": 190,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     90
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "label": {
+    "text": "queue empty",
+    "fontSize": 12
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a3",
+   "x": 570,
+   "y": 390,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     50
+    ]
+   ],
+   "endArrowhead": "arrow"
+  },
+  {
+   "type": "arrow",
+   "id": "a4",
+   "x": 720,
+   "y": 475,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     60,
+     0
+    ],
+    [
+     60,
+     -345
+    ],
+    [
+     0,
+     -345
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "label": {
+    "text": "repeat",
+    "fontSize": 12
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a5",
+   "x": 300,
+   "y": 290,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     120,
+     30
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeStyle": "dashed",
+   "label": {
+    "text": "next due time\n= max wait",
+    "fontSize": 11
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a6",
+   "x": 300,
+   "y": 440,
+   "width": 0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     120,
+     -90
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "n",
+   "x": 40,
+   "y": 525,
+   "text": "While step 1 runs your code, nothing else does: a blocking call stalls every task.",
+   "fontSize": 13,
+   "strokeColor": "#e03131"
+  }
+ ]
+}
