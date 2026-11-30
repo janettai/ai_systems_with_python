@@ -49,6 +49,7 @@
     - [A.5 Advanced Typing](appendices/a5-advanced-typing.md)
     - [A.6 Errors and Resources](appendices/a6-errors-and-resources.md)
     - [A.7 asyncio in Depth](appendices/a7-asyncio-in-depth.md)
+    - [A.8 Parallelism](appendices/a8-parallelism.md)
 - [B. The Model Context Protocol](appendices/b-the-model-context-protocol.md)
 - [C. Hosted Agent Platforms](appendices/c-hosted-agent-platforms.md)
 - [D. Reading List](appendices/d-reading-list.md)
